@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap");
+.adm { display: flex; min-height: 100vh; background: #fafaf3; color: #1f4d2b; font-family: Manrope, sans-serif; }
+.adm * { box-sizing: border-box; }
+.adm-nav { flex: 0 0 220px; background: #163422; padding: 24px 16px; display: flex; flex-direction: column; gap: 6px; }
+.adm-nav strong { color: #fff; font-size: 20px; padding: 0 16px 20px; }
+.adm-nav a { color: #fff; text-decoration: none; padding: 12px 16px; border-radius: 12px; }
+.adm-nav a[aria-current] { background: #a8cf45; color: #163422; font-weight: 800; }
+.adm main { flex: 1; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+.adm h1, .adm h2 { margin: 0; letter-spacing: normal; }
+.adm h1 { font-size: 36px; }
+.adm h2 { font-size: 18px; margin-bottom: 12px; }
+.adm .card { background: #fff; border: 1px solid #dfe6d5; border-radius: 20px; padding: 20px; }
+.adm .tint { background: #e8f0dc; }
+.adm .warn { background: #fbe7b8; color: #6b4200; }
+.adm .info { background: #dce8f7; color: #1b4272; }
+.adm .good { background: #e8f0dc; }
+.adm .bad { background: #f9d9d4; color: #8a2418; }
+.adm .row { display: flex; flex-wrap: wrap; gap: 16px; }
+.adm .stat { flex: 1 1 140px; transition: transform 0.2s; }
+.adm .stat:hover { transform: translateY(-3px); }
+.adm .stat b { display: block; font-size: 34px; }
+.adm .hero { background: #163422; color: #fff; border-radius: 28px; padding: 28px 32px; }
+.adm .hero b { display: block; color: #a8cf45; font-size: 56px; }
+.adm .scroll { overflow-x: auto; }
+.adm table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm th, .adm td { text-align: left; padding: 12px 10px; border-bottom: 1px solid #e3e9da; }
+.adm .tag { display: inline-block; background: #e8f0dc; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.adm .tag.warn { background: #fbe7b8; }
+.adm .tag.info { background: #dce8f7; }
+.adm .tag.bad { background: #f9d9d4; }
+.adm label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+.adm input, .adm select { min-height: 44px; border: 1px solid #c5d1bb; border-radius: 12px; padding: 8px 12px; font: inherit; background: #fff; }
+.adm meter { width: 100%; height: 18px; margin-bottom: 10px; }
+.adm button { min-height: 44px; padding: 0 16px; border: 1px solid #c5d1bb; border-radius: 12px; background: #fff; color: #1f4d2b; font: inherit; font-weight: 800; cursor: pointer; }
+.adm button.primary, .adm button[aria-pressed="true"] { background: #1f4d2b; color: #fff; }
+.adm .pill { margin-right: 8px; border-radius: 99px; }
+.adm .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
+.adm .form h2 { grid-column: 1 / -1; }
+.adm .chart { display: flex; gap: 10px; align-items: flex-end; margin-top: 16px; }
+.adm .chart div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; }
+.adm .chart i { width: 100%; background: #1f4d2b; border-radius: 10px 10px 4px 4px; transition: height 0.5s; }
+.adm .chart div:last-child i { background: #a8cf45; }
+@media (max-width: 720px) {
+  .adm { flex-direction: column; }
+  .adm-nav { flex: none; flex-direction: row; flex-wrap: wrap; }
+  .adm main { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .adm * { transition: none !important; } }

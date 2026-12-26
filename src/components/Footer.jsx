@@ -1,32 +1,25 @@
-import { BRAND } from "../config";
-import Reveal from "./Reveal";
-import Headline from "./Headline";
+import { useState } from "react";
 
 export default function Footer() {
+  const [done, setDone] = useState(false);
   return (
-    <footer className="dark foot">
-      <div className="wrap">
-        <div className="foot-top">
-          <div>
-            <Reveal as="p" className="eyebrow lime">The Pantry Post</Reveal>
-            <Headline text="Recipes in your inbox." />
-            <Reveal as="p" className="sub">Moringa recipes and news from {BRAND}.</Reveal>
-            <form className="sub-form" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder="Email address" aria-label="Email address" />
-              <button className="btn lime-btn">Subscribe</button>
+    <footer className="dark wrap">
+      <div className="split">
+        <div>
+          <small>THE PANTRY POST</small>
+          <h2>Recipes in your inbox.</h2>
+          <p>Moringa recipes and news from [Brand Name].</p>
+          {done ? <p role="status">Demo only: your email was not saved.</p> : (
+            <form className="inline" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
+              <input type="email" required placeholder="Email address" aria-label="Email address" />
+              <button className="lime">Subscribe</button>
             </form>
-          </div>
-          <div className="cols">
-            <div><small className="mono lime">Explore</small><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#recipes">Recipes</a></div>
-            <div><small className="mono lime">Support</small><a href="#top">FAQ</a><a href="#top">Lab report</a></div>
-          </div>
+          )}
         </div>
-        <Reveal className="giant" aria-hidden="true">{BRAND}</Reveal>
-        <div className="foot-bot">
-          <span>© {BRAND}</span>
-          <a href="#top" className="lime mono">Back to top ↑</a>
-        </div>
+        <nav className="links"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#recipes">Recipes</a><a href="#faq">FAQ</a><a href="#quality">Lab report</a></nav>
       </div>
+      <div className="big">[Brand Name]</div>
+      <p>© [Brand Name] · <a href="#top">Back to top ↑</a></p>
     </footer>
   );
 }

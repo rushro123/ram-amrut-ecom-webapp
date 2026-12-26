@@ -1,6 +1,7 @@
-import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.jsx";
-import "./styles.css";
+import AdminApp from "./admin/AdminApp.jsx";
 
-createRoot(document.getElementById("root")).render(<App />);
+const admin = window.location.pathname.startsWith("/admin");
+if (!admin) import("./styles.css");
+createRoot(document.getElementById("root")).render(admin ? <AdminApp /> : <App />);
